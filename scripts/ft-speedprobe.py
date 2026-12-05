@@ -10,6 +10,11 @@ Tests (streamed, temp 0, thinking off):
   decode  short prompt, 512 tokens, twice; the second run counts (the first warms the slot cache)
   p5k     ~5K-token prompt: prefill tok/s = prompt tokens / TTFT, then 256 tokens of decode at that depth
   p25k    same at ~25K tokens
+  rNk     prefix reuse (2026-12-05): an N-thousand-token prefix sent twice with different questions after it, as Hermes
+          resends its system prompt + tools each call. tests.rNk_cold is the first send, tests.rNk the second; the TTFT
+          drop is the radix-cache hit. Add --enable-cache-report to the server args to also get cached_tokens.
+  aNk     append reuse (2026-12-05): like rNk, but the second request is the first one plus its answer plus a new
+          question, as a chat grows turn by turn.
   cN      (c2, c3, c4, ...) N concurrent requests at once, N different essay prompts, 512 tokens each; decode_tps is the
           TOTAL throughput (all generated tokens / wall time from first token to last token), per_req_tps the single streams
 Each test also keeps the [graph-stamps] lines it produced, when FREETOKEN_GRAPH_STAMPS is set.
@@ -28,6 +33,8 @@ from ft_daemon_env import daemon_env  # 2026-11-14: the daemon launcher's env, n
 BASE_ENV = daemon_env()
 BASE_ARGS = ["--moe-cpu-layers", "auto", "--moe-cache-size", "5000"]
 ESSAY = "Write a detailed 900-word essay on the history of the printing press."
+REUSE_Q = ("\n\nIn about 50 words, describe what kind of document the notes above could be.",
+           "\n\nList five words that appear often in the notes above.")
 LOAD_RX = re.compile(r"Free memory|moe-cpu-layers|expert banks|CPU MoE executor|stream memops|max_total_num_tokens|context len|Free GPU memory after|slots|Load weight end|error|Error|Traceback")
 
 
@@ -145,7 +152,8 @@ def trigram_ratio(t):
 
 
 def chat(port, prompt, max_tokens, timeout=900):
-    body = {"model": "probe", "messages": [{"role": "user", "content": prompt}], "max_tokens": max_tokens,
+    msgs = prompt if isinstance(prompt, list) else [{"role": "user", "content": prompt}]  # a list = a whole chat (aNk)
+    body = {"model": "probe", "messages": msgs, "max_tokens": max_tokens,
             "temperature": 0, "stream": True, "stream_options": {"include_usage": True},
             "chat_template_kwargs": {"enable_thinking": False}}
     req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions", data=json.dumps(body).encode(),
@@ -173,7 +181,8 @@ def chat(port, prompt, max_tokens, timeout=900):
     ptok = (usage or {}).get("prompt_tokens")
     ttft = (t_first or t_end) - t0
     dec = (gen - 1) / (t_last - t_first) if t_first and t_last and t_last > t_first and gen > 1 else None
-    return {"prompt_tokens": ptok, "gen_tokens": gen, "ttft_s": round(ttft, 3),
+    cached = ((usage or {}).get("prompt_tokens_details") or {}).get("cached_tokens")  # needs --enable-cache-report
+    return {"prompt_tokens": ptok, "cached_tokens": cached, "gen_tokens": gen, "ttft_s": round(ttft, 3),
             "prefill_tps": round(ptok / ttft, 1) if ptok and ttft > 0 else None,
             "decode_tps": round(dec, 2) if dec else None, "total_s": round(t_end - t0, 2), "text": "".join(text),
             "t_first": t_first, "t_last": t_last, "t_end": t_end}  # absolute perf_counter times (cN wall-clock window)
@@ -353,6 +362,15 @@ def main():
             m = re.fullmatch(r"n(\d+)(k?)", t)
             if m:  # 2026-11-23: needle recall at that depth (see needle_prompt)
                 plan[t] = [(("needles", int(m[1]) * (1000 if m[2] else 1)), 80, "run")]
+            m = re.fullmatch(r"r(\d+)(k?)", t)
+            if m:  # 2026-12-05: prefix reuse, same prefix twice (cold, then warm). Undo: *.bak-20261205-reuse
+                n = int(m[1]) * (1000 if m[2] else 1)
+                plan[t] = [(("reuse", n, REUSE_Q[0]), 64, "cold"), (("reuse", n, REUSE_Q[1]), 64, "run")]
+            m = re.fullmatch(r"a(\d+)(k?)", t)
+            if m:  # 2026-12-05: append reuse, turn 2 = turn 1 + its answer + a new question (how Hermes grows a chat)
+                n = int(m[1]) * (1000 if m[2] else 1)
+                plan[t] = [(("reuse", n, REUSE_Q[0]), 64, "cold"), (("append", n, REUSE_Q[1]), 64, "run")]
+        reuse_prefix, cold_turn = {}, {}
         conc = {t: int(m[1]) for t in tests if (m := re.fullmatch(r"c(\d+)", t)) and int(m[1]) >= 2}
         if bad := [t for t in tests if t not in plan and t not in conc]:
             sys.exit(f"unknown tests: {bad}")
@@ -373,6 +391,14 @@ def main():
                 codes = None
                 if isinstance(prompt, int):
                     prompt = fit_prompt(a.port, prompt)
+                elif isinstance(prompt, tuple) and prompt[0] == "reuse":
+                    if t not in reuse_prefix:  # the filler without make_prompt's closing question
+                        reuse_prefix[t] = fit_prompt(a.port, prompt[1]).rsplit("\n\n", 1)[0]
+                    prompt = reuse_prefix[t] + prompt[2]
+                elif isinstance(prompt, tuple) and prompt[0] == "append":
+                    u1, a1 = cold_turn[t]
+                    prompt = [{"role": "user", "content": u1}, {"role": "assistant", "content": a1},
+                              {"role": "user", "content": prompt[2].strip()}]
                 elif isinstance(prompt, tuple):
                     prompt, codes = fit_needles(a.port, prompt[1])
                 print(f"  [{i}/{len(tests)}] {t} {kind} ...", end="", flush=True)
@@ -384,9 +410,14 @@ def main():
                     flat = re.sub(r"[^0-9]", "", r["text"])
                     r.update(needles=len(codes), needles_found=sum(c.replace("-", "") in flat for _, c in codes), needle_codes=codes)
                     print(f" needles {r['needles_found']}/{r['needles']};", end="")
+                if r.get("cached_tokens") is not None:
+                    print(f" cached {r['cached_tokens']};", end="")
                 print(f" prompt {r['prompt_tokens']} ttft {r['ttft_s']}s prefill {r['prefill_tps']} tok/s, decode {r['decode_tps']} tok/s ({r['gen_tokens']} tok)")
                 if kind == "warm" and t == "decode":
                     res["tests"]["decode_warm"] = r  # first request: first replay of each graph (doc 27 B)
+                if kind == "cold":
+                    res["tests"][t + "_cold"] = r
+                    cold_turn[t] = (prompt, r["text"])
                 if kind == "run":
                     res["tests"][t] = r
                     for st in r["stamps"][-1:]:
