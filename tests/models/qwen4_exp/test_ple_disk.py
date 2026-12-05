@@ -359,7 +359,9 @@ def test_graph_sync_protocol(tmp_path, monkeypatch):
 
     # gate mode: the hook fills inline and returns no deferred
     monkeypatch.setenv("FREETOKEN_PLE_SYNC", "gate")
-    gated, _, _ = _make_table(tmp_path)
+    # own folder: Windows refuses safetensors' overwrite of a table the first store still has open (2026-12-05)
+    (tmp_path / "gated").mkdir()
+    gated, _, _ = _make_table(tmp_path / "gated")
     assert not gated._wait_sync
     assert gated.host_fill_batch(_decode_batch([3, 4], 5), use_graph=True) is None
 

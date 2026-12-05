@@ -37,6 +37,8 @@ Stages: 1 inventory/size check, 2 upgrades (MTP), 3 strategy, 4 memory ratio, 4s
 2026-12-05 (undo: ft-fit.py.bak-20261205-ramenv): each row records ram_avail_start_gib; a run the guard stopped on its
   RAM floor is marked ram_kill and, like a GPU reset, is not reused on a rerun (nor is a run that started with less free
   RAM than the plan's host need, since it may have paged); the card blames the PC's RAM, not the model.
+2026-12-05 (undo: ft-fit.py.bak-20261205-rowstore): pre-flight stops a qwen4exp model when the _row_store extension
+  (its PLE disk reader) is not built, instead of failing every load on an ImportError.
 Pass/fail comes from the probe's results.jsonl row (its exit code is 0 on a failed load), kills from the
 guard journal. Results go to speedprobe/fit/<model>.jsonl; a rerun reuses rows with the same name and args.
 Stdlib only, never imports torch.
@@ -535,6 +537,9 @@ def engine_types() -> dict[int, str] | None:
     return {int(v): k for k, v in re.findall(r"^\s+([A-Z0-9_]+)\s*=\s*(\d+)", m.group(1), re.M)} or None if m else None
 
 
+DISK_ROW_ARCHS = {"qwen4exp"}  # 2026-12-05: GGUF archs whose default load needs the _row_store disk reader
+
+
 def preflight(inv: dict) -> dict:
     """2026-11-14: checks before the first GPU load, from the model file and the engine's own tables, so a model fails in
     seconds with a reason instead of after a load (gemma4 IQ3_XS and LFM2 Q5_K_L failed on a fixed 5000 expert slots their
@@ -558,6 +563,12 @@ def preflight(inv: dict) -> dict:
         if new:
             warn.append(f"tensor type(s) {', '.join(new)} are new to ft-fit's reader (scripts/gguf_header.py): the engine knows them, "
                         "but no fit here has run them yet")
+    # 2026-12-05: qwen4exp reads its PLE n-gram table from disk (--ple-backend disk, the default) through the _row_store
+    # extension; a build without it failed all 4 Qwen4 loads on an ImportError. A file check, so ft-fit stays torch-free.
+    if inv["arch"] in DISK_ROW_ARCHS and not glob.glob(os.path.join(ENGINE_SRC, "kernel", "_row_store*.pyd" if os.name == "nt" else "_row_store*.so")):
+        stop.append(f"'{inv['arch']}' reads its PLE table from disk through freetoken.kernel._row_store, which is not built in "
+                    f"{os.path.join(ENGINE_SRC, 'kernel')}. Rebuild with scripts\\win-rocm-build.cmd "
+                    "(--ple-backend pinned is no way out on Windows: its cudaHostRegister/UVA path fails there, 2026-12-05)")
     es = inv.get("expert_slots")
     if es and es < 5000:
         warn.append(f"{es} expert slots in all ({es // int(inv.get('experts') or 1)} expert layers x {inv.get('experts')}): under the probe's "
