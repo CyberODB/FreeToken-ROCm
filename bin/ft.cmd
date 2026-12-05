@@ -3,7 +3,7 @@ rem ROCm shim for FreeToken Desktop: sets MSVC + ROCm env, then runs the ROCm-fo
 rem For "serve" it adds --cuda-graph-max-bs %FT_GRAPH_MAX_BS% before the caller's args (default auto = no flag).
 setlocal
 set "REPO=E:\freetoken-rocm"
-set "SRC=E:\freetoken-021"
+set "SRC=E:\freetoken-024"
 set "PYTHONPATH=%SRC%\python"
 set "FREETOKEN_ROCM_ARCH=gfx1201"
 set "CPATH=%REPO%\.venv\Lib\site-packages\_rocm_sdk_devel\include"
