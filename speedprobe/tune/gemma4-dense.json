@@ -1,0 +1,220 @@
+{
+ "class": "gemma4-dense",
+ "model": "E:\\ai-models\\ft-models\\yuxinlu1_gemma-4-12B-coder-fable5-composer2.5-v1-GGUF\\gemma-4-12B-coder-fable5-composer2.5-v1-GGUF-Q4_K_M.gguf",
+ "when": "2026-11-14 20:58",
+ "plain_args": [
+  "--memory-ratio",
+  "0.90"
+ ],
+ "plain_tps": 57.53,
+ "flags": [
+  {
+   "id": "cpu-threads-6",
+   "kind": "arg",
+   "name": "--moe-cpu-threads",
+   "value": "--moe-cpu-threads 6",
+   "lossless": true,
+   "status": "safe",
+   "note": "doc 18 phase 1: coordinator and spin threads share 8 cores",
+   "result": "not run (MoE-only flag; dense model)"
+  },
+  {
+   "id": "cpu-threads-8",
+   "kind": "arg",
+   "name": "--moe-cpu-threads",
+   "value": "--moe-cpu-threads 8",
+   "lossless": true,
+   "status": "safe",
+   "note": "doc 18 phase 1",
+   "result": "not run (MoE-only flag; dense model)"
+  },
+  {
+   "id": "fused-combine",
+   "kind": "env",
+   "name": "FT_P4_FUSED_COMBINE",
+   "value": "1",
+   "lossless": "unknown",
+   "status": "candidate",
+   "note": "bit-exact standalone, checked on Groot only (doc 18); not committed",
+   "result": "not run (candidate)"
+  },
+  {
+   "id": "hybrid-max-fetch",
+   "kind": "arg",
+   "name": "--moe-hybrid-max-fetch",
+   "lossless": true,
+   "status": "safe",
+   "values": [
+    "--moe-hybrid-max-fetch 0",
+    "--moe-hybrid-max-fetch 2",
+    "--moe-hybrid-max-fetch 4"
+   ],
+   "note": "2026-11-12: fixed caps against auto (-1, from the ft bench bw profile; 0 = every miss on the CPU). Values are a first pick, not from the code.",
+   "result": "not run (MoE-only flag; dense model)"
+  },
+  {
+   "id": "locked-max-fetch",
+   "kind": "arg",
+   "name": "--moe-locked-max-fetch",
+   "lossless": true,
+   "status": "safe",
+   "values": [
+    "--moe-locked-max-fetch 4",
+    "--moe-locked-max-fetch 16"
+   ],
+   "note": "2026-11-12: default 8; applies only to layers left locked by --moe-cpu-layers auto; costs pinned staging per bank",
+   "result": "not run (MoE-only flag; dense model)"
+  },
+  {
+   "id": "prefill-chunk",
+   "kind": "arg",
+   "name": "--max-prefill-length",
+   "lossless": true,
+   "status": "safe",
+   "values": [
+    "--max-prefill-length 2048",
+    "--max-prefill-length 4096"
+   ],
+   "tests": "decode,p5k",
+   "metric": "prefill:p5k",
+   "note": "2026-11-12: default chunk is 8192 (scheduler config); judged on 5K-prompt prefill speed",
+   "result": "not run (the plain reference with tests decode,p5k failed: timed out)"
+  },
+  {
+   "id": "cache-scope-per-layer",
+   "kind": "arg",
+   "name": "--moe-cache-scope",
+   "value": "--moe-cache-scope per-layer",
+   "lossless": true,
+   "status": "safe",
+   "tests": "decode,p5k",
+   "note": "2026-11-12: one slot pool per layer (equal split) against the unified pool",
+   "result": "not run (MoE-only flag; dense model)"
+  },
+  {
+   "id": "prefill-hit-d2d",
+   "kind": "arg",
+   "name": "--moe-prefill-hit-d2d",
+   "value": "--moe-prefill-hit-d2d",
+   "lossless": true,
+   "status": "candidate",
+   "tests": "decode,p5k",
+   "metric": "prefill:p5k",
+   "note": "2026-11-12: not run: with --moe-cpu-layers auto and locked layers the engine forces prefill overlap off, so this does nothing (engine.py:1035). Try only on a model with no locked layers; the log says 'hit-D2D requested but unavailable' if HIP batch copy fails.",
+   "result": "not run (MoE-only flag; dense model)"
+  },
+  {
+   "id": "prefill-no-overlap",
+   "kind": "arg",
+   "name": "--disable-moe-prefill-overlap",
+   "value": "--disable-moe-prefill-overlap",
+   "lossless": true,
+   "status": "candidate",
+   "tests": "decode,p5k",
+   "metric": "prefill:p5k",
+   "note": "2026-11-12: not run: overlap is already off under split residency (see prefill-hit-d2d)",
+   "result": "not run (MoE-only flag; dense model)"
+  },
+  {
+   "id": "cache-split-profile",
+   "kind": "arg",
+   "name": "--moe-cache-split",
+   "value": "",
+   "lossless": true,
+   "status": "candidate",
+   "note": "2026-11-12: needs --moe-cache-scope per-layer and a profile file {model, expert_counts[L][E]}; no tool writes one yet (FT_EXPERT_FREQ's decode matrix could be wrapped). Expert skew measured weak on the 35B, so low priority.",
+   "result": "not run (MoE-only flag; dense model)"
+  },
+  {
+   "id": "online-quant-df11",
+   "kind": "arg",
+   "name": "--online-quant",
+   "value": "--online-quant df11",
+   "lossless": true,
+   "status": "candidate",
+   "note": "2026-11-13 (upstream #891): lossless ~11 bit packing of bf16 layers only, about 30% less VRAM for those, a decode per use. A GGUF-quantized model like the 35B IQ4_NL has few or no bf16 Linear layers, so probably refused there.",
+   "result": "not run (candidate)"
+  }
+ ],
+ "parallel": {
+  "rows": [
+   {
+    "n": 2,
+    "graph_bs": 2,
+    "extra": null,
+    "ok": true,
+    "total_tps": 106.42,
+    "per_req_tps": [
+     53.11,
+     53.12
+    ],
+    "single_tps": 57.2,
+    "kv_tokens": 68121,
+    "max_vram_gib": 15.31,
+    "min_ram_gib": 5.23,
+    "error": null
+   },
+   {
+    "n": 4,
+    "graph_bs": 4,
+    "extra": null,
+    "ok": true,
+    "total_tps": 139.64,
+    "per_req_tps": [
+     34.92,
+     34.84,
+     34.92,
+     34.92
+    ],
+    "single_tps": 57.21,
+    "kv_tokens": 50563,
+    "max_vram_gib": 13.99,
+    "min_ram_gib": 3.95,
+    "error": null
+   },
+   {
+    "n": 8,
+    "graph_bs": 8,
+    "extra": null,
+    "ok": true,
+    "total_tps": 150.21,
+    "per_req_tps": [
+     18.79,
+     18.74,
+     18.79,
+     18.79,
+     18.79,
+     18.79,
+     18.79,
+     18.79
+    ],
+    "single_tps": 55.26,
+    "kv_tokens": 15446,
+    "max_vram_gib": 15.48,
+    "min_ram_gib": 3.7,
+    "error": null
+   },
+   {
+    "n": 4,
+    "graph_bs": 1,
+    "extra": null,
+    "ok": true,
+    "total_tps": 53.85,
+    "per_req_tps": [
+     13.47,
+     13.47,
+     13.44,
+     13.47
+    ],
+    "single_tps": 57.37,
+    "kv_tokens": 50563,
+    "max_vram_gib": 13.83,
+    "min_ram_gib": 4.0,
+    "error": null
+   }
+  ],
+  "best_n": 8,
+  "plain_tps": 57.53,
+  "extra": null
+ }
+}

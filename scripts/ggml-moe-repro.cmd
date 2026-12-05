@@ -3,7 +3,7 @@ rem Isolated GGUF MoE kernel repro (ggml mul_mat_id) on the RX 9070, with the sa
 rem Close the FreeToken TEST app first so the GPU is free. Args go to scripts\ggml_moe_repro.py (--help).
 setlocal
 set "REPO=E:\freetoken-rocm"
-set "SRC=E:\freetoken-021"
+set "SRC=E:\freetoken-024"
 set "PYTHONPATH=%SRC%\python"
 set "FREETOKEN_ROCM_ARCH=gfx1201"
 set "CPATH=%REPO%\.venv\Lib\site-packages\_rocm_sdk_devel\include"

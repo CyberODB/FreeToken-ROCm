@@ -1,0 +1,662 @@
+{
+  "version": 6,
+  "timestamp": "2026-11-22T16:48:49-06:00",
+  "epoch": 1795387763,
+  "host": "SKYNET-HOST",
+  "gpu": {
+    "index": 0,
+    "name": "AMD Radeon RX 9070",
+    "uuid": "GPU-30303030-3030-3038-3030-303030303030"
+  },
+  "cpu": {
+    "model": null,
+    "physical_cores": 8,
+    "numa_nodes": null
+  },
+  "ceilings": {
+    "cpu_stream_read_gbs": 40.9,
+    "cpu_stream_threads": 7,
+    "pcie_linear_h2d_gbs": 117734.84,
+    "pcie_linear_d2h_gbs": 45112.68
+  },
+  "layer_kinds": {
+    "gguf[down_type=14,gate_up_type=12]:2048x512:top8:t16": {
+      "format": "gguf",
+      "options": {
+        "down_type": 14,
+        "gate_up_type": 12
+      },
+      "hidden": 2048,
+      "inter": 512,
+      "top_k": 8,
+      "cpu_threads": 16,
+      "activation": "silu",
+      "sources": [
+        "E:\\ai-models\\ft-models\\GrootTeam_Groot-19B-A3B-261023-GGUF\\Groot-19B-A3B-261023-GGUF-Q4_K_M.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-03T18:33:19-06:00",
+      "freetoken": {
+        "version": "0.2.1",
+        "commit": "4db785a74867"
+      },
+      "cpu_moe_gbs": 2.5,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 24.93,
+      "cpu_moe_overlap_gbs": 1.17,
+      "pcie_gather_overlap_gbs": 14.59,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=12,gate_up_type=12]:2048x512:top8:t16": {
+      "format": "gguf",
+      "options": {
+        "down_type": 12,
+        "gate_up_type": 12
+      },
+      "hidden": 2048,
+      "inter": 512,
+      "top_k": 8,
+      "cpu_threads": 16,
+      "activation": "silu",
+      "sources": [
+        "E:\\ai-models\\ft-models\\GrootTeam_Groot-19B-A3B-261023-GGUF\\Groot-19B-A3B-261023-GGUF-Q4_K_M.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-03T18:33:19-06:00",
+      "freetoken": {
+        "version": "0.2.1",
+        "commit": "4db785a74867"
+      },
+      "cpu_moe_gbs": 2.32,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 24.53,
+      "cpu_moe_overlap_gbs": 1.23,
+      "pcie_gather_overlap_gbs": 14.37,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=20,gate_up_type=20]:2048x512:top8:t16": {
+      "format": "gguf",
+      "options": {
+        "down_type": 20,
+        "gate_up_type": 20
+      },
+      "hidden": 2048,
+      "inter": 512,
+      "top_k": 8,
+      "cpu_threads": 16,
+      "activation": "silu",
+      "sources": [
+        "E:\\ai-models\\ft-models\\HauhauCS_Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive\\Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ4_NL.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-03T21:26:18-06:00",
+      "freetoken": {
+        "version": "0.2.1",
+        "commit": "7122d8371380"
+      },
+      "cpu_moe_gbs": 1.75,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 23.98,
+      "cpu_moe_overlap_gbs": 0.71,
+      "pcie_gather_overlap_gbs": 16.75,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=20,gate_up_type=20]:2048x512:top8:t8": {
+      "format": "gguf",
+      "options": {
+        "down_type": 20,
+        "gate_up_type": 20
+      },
+      "hidden": 2048,
+      "inter": 512,
+      "top_k": 8,
+      "cpu_threads": 8,
+      "activation": "silu",
+      "sources": [
+        "E:\\ai-models\\ft-models\\HauhauCS_Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive\\Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ4_NL.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-04T00:04:33-06:00",
+      "freetoken": {
+        "version": "0.2.1",
+        "commit": "d60bbd01ca0e"
+      },
+      "cpu_moe_gbs": 41.19,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 25.66,
+      "cpu_moe_overlap_gbs": 23.95,
+      "pcie_gather_overlap_gbs": 21.29,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=39,gate_up_type=39]:2048x512:top8:t8": {
+      "format": "gguf",
+      "options": {
+        "down_type": 39,
+        "gate_up_type": 39
+      },
+      "hidden": 2048,
+      "inter": 512,
+      "top_k": 8,
+      "cpu_threads": 8,
+      "activation": "silu",
+      "sources": [
+        "E:\\ai-models\\ft-models\\library_fablevibes\\fablevibes-pen-test.gguf",
+        "E:\\ai-models\\ft-models\\tvall43_Qwen3.6-14B-A3B-FableVibes-GGUF\\Qwen3.6-14B-A3B-FableVibes-GGUF-MXFP4_MOE.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-04T01:21:14-06:00",
+      "freetoken": {
+        "version": "0.2.1",
+        "commit": "d60bbd01ca0e"
+      },
+      "cpu_moe_gbs": 36.43,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 25.56,
+      "cpu_moe_overlap_gbs": 23.13,
+      "pcie_gather_overlap_gbs": 20.12,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=20,gate_up_type=20]:2048x512:top8:t7": {
+      "format": "gguf",
+      "options": {
+        "down_type": 20,
+        "gate_up_type": 20
+      },
+      "hidden": 2048,
+      "inter": 512,
+      "top_k": 8,
+      "cpu_threads": 7,
+      "activation": "silu",
+      "sources": [
+        "E:\\ai-models\\ft-models\\HauhauCS_Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive\\Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ4_NL.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-06T00:47:15-06:00",
+      "freetoken": {
+        "version": "0.2.1",
+        "commit": "bae7d4920e29"
+      },
+      "cpu_moe_gbs": 34.88,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 24.28,
+      "cpu_moe_overlap_gbs": 20.71,
+      "pcie_gather_overlap_gbs": 20.69,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=39,gate_up_type=39]:2048x512:top8:t7": {
+      "format": "gguf",
+      "options": {
+        "down_type": 39,
+        "gate_up_type": 39
+      },
+      "hidden": 2048,
+      "inter": 512,
+      "top_k": 8,
+      "cpu_threads": 7,
+      "activation": "silu",
+      "sources": [
+        "E:\\ai-models\\ft-models\\library_fablevibes\\fablevibes-pen-test.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-06T09:12:47-06:00",
+      "freetoken": {
+        "version": "0.2.1",
+        "commit": "18273c52b457"
+      },
+      "cpu_moe_gbs": 35.65,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 24.25,
+      "cpu_moe_overlap_gbs": 19.75,
+      "pcie_gather_overlap_gbs": 18.99,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=6,gate_up_type=21]:2816x704:top8:t7": {
+      "format": "gguf",
+      "options": {
+        "down_type": 6,
+        "gate_up_type": 21
+      },
+      "hidden": 2816,
+      "inter": 704,
+      "top_k": 8,
+      "cpu_threads": 7,
+      "activation": "gelu_tanh",
+      "sources": [
+        "E:\\ai-models\\ft-models\\bartowski_google_gemma-4-26B-A4B-it-GGUF\\google_gemma-4-26B-A4B-it-GGUF-IQ3_XS.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-07T15:04:45-06:00",
+      "freetoken": {
+        "version": "0.2.1",
+        "commit": "699e10e49d7c"
+      },
+      "cpu_moe_gbs": 20.68,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 26.03,
+      "cpu_moe_overlap_gbs": 17.75,
+      "pcie_gather_overlap_gbs": 22.74,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=6,gate_up_type=18]:2816x704:top8:t7": {
+      "format": "gguf",
+      "options": {
+        "down_type": 6,
+        "gate_up_type": 18
+      },
+      "hidden": 2816,
+      "inter": 704,
+      "top_k": 8,
+      "cpu_threads": 7,
+      "activation": "gelu_tanh",
+      "sources": [
+        "E:\\ai-models\\ft-models\\bartowski_google_gemma-4-26B-A4B-it-GGUF\\google_gemma-4-26B-A4B-it-GGUF-IQ3_XS.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-07T15:04:45-06:00",
+      "freetoken": {
+        "version": "0.2.1",
+        "commit": "699e10e49d7c"
+      },
+      "cpu_moe_gbs": 26.9,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 25.38,
+      "cpu_moe_overlap_gbs": 20.1,
+      "pcie_gather_overlap_gbs": 21.61,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=20,gate_up_type=18]:2816x704:top8:t7": {
+      "format": "gguf",
+      "options": {
+        "down_type": 20,
+        "gate_up_type": 18
+      },
+      "hidden": 2816,
+      "inter": 704,
+      "top_k": 8,
+      "cpu_threads": 7,
+      "activation": "gelu_tanh",
+      "sources": [
+        "E:\\ai-models\\ft-models\\bartowski_google_gemma-4-26B-A4B-it-GGUF\\google_gemma-4-26B-A4B-it-GGUF-IQ3_XS.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-07T15:04:45-06:00",
+      "freetoken": {
+        "version": "0.2.1",
+        "commit": "699e10e49d7c"
+      },
+      "cpu_moe_gbs": 26.62,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 25.82,
+      "cpu_moe_overlap_gbs": 19.97,
+      "pcie_gather_overlap_gbs": 22.2,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=20,gate_up_type=21]:2816x704:top8:t7": {
+      "format": "gguf",
+      "options": {
+        "down_type": 20,
+        "gate_up_type": 21
+      },
+      "hidden": 2816,
+      "inter": 704,
+      "top_k": 8,
+      "cpu_threads": 7,
+      "activation": "gelu_tanh",
+      "sources": [
+        "E:\\ai-models\\ft-models\\bartowski_google_gemma-4-26B-A4B-it-GGUF\\google_gemma-4-26B-A4B-it-GGUF-IQ3_XS.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-07T15:04:45-06:00",
+      "freetoken": {
+        "version": "0.2.1",
+        "commit": "699e10e49d7c"
+      },
+      "cpu_moe_gbs": 23.46,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 25.95,
+      "cpu_moe_overlap_gbs": 17.27,
+      "pcie_gather_overlap_gbs": 23.17,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=14,gate_up_type=12]:2048x1536:top4:t7": {
+      "format": "gguf",
+      "options": {
+        "down_type": 14,
+        "gate_up_type": 12
+      },
+      "hidden": 2048,
+      "inter": 1536,
+      "top_k": 4,
+      "cpu_threads": 7,
+      "activation": "silu",
+      "sources": [
+        "E:\\ai-models\\ft-models\\LiquidAI_LFM2-24B-A2B-GGUF\\LFM2-24B-A2B-Q4_K_M.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-22T16:48:49-06:00",
+      "freetoken": {
+        "version": "0.2.2",
+        "commit": "c3ba5d3872a9"
+      },
+      "cpu_moe_gbs": 41.11,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 27.36,
+      "cpu_moe_overlap_gbs": 21.61,
+      "pcie_gather_overlap_gbs": 20.5,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=12,gate_up_type=12]:2048x1536:top4:t7": {
+      "format": "gguf",
+      "options": {
+        "down_type": 12,
+        "gate_up_type": 12
+      },
+      "hidden": 2048,
+      "inter": 1536,
+      "top_k": 4,
+      "cpu_threads": 7,
+      "activation": "silu",
+      "sources": [
+        "E:\\ai-models\\ft-models\\LiquidAI_LFM2-24B-A2B-GGUF\\LFM2-24B-A2B-Q4_K_M.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-22T16:48:49-06:00",
+      "freetoken": {
+        "version": "0.2.2",
+        "commit": "c3ba5d3872a9"
+      },
+      "cpu_moe_gbs": 41.2,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 27.63,
+      "cpu_moe_overlap_gbs": 23.33,
+      "pcie_gather_overlap_gbs": 20.12,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=39,gate_up_type=39]:2048x768:top8:t7": {
+      "format": "gguf",
+      "options": {
+        "down_type": 39,
+        "gate_up_type": 39
+      },
+      "hidden": 2048,
+      "inter": 768,
+      "top_k": 8,
+      "cpu_threads": 7,
+      "activation": "silu",
+      "sources": [
+        "E:\\ai-models\\ft-models\\noctrex_Qwen3-Coder-REAP-25B-A3B-MXFP4_MOE-GGUF\\Qwen3-Coder-REAP-25B-A3B-MXFP4_MOE-GGUF-Qwen3-Coder-REAP-25B-A3B-i1-codemedium-exp-MXFP4_MOE.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-22T16:48:49-06:00",
+      "freetoken": {
+        "version": "0.2.2",
+        "commit": "c3ba5d3872a9"
+      },
+      "cpu_moe_gbs": 39.61,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 27.61,
+      "cpu_moe_overlap_gbs": 23.79,
+      "pcie_gather_overlap_gbs": 20.48,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=13,gate_up_type=11]:2048x512:top8:t7": {
+      "format": "gguf",
+      "options": {
+        "down_type": 13,
+        "gate_up_type": 11
+      },
+      "hidden": 2048,
+      "inter": 512,
+      "top_k": 8,
+      "cpu_threads": 7,
+      "activation": "silu",
+      "sources": [
+        "E:\\ai-models\\ft-models\\Jackrong_Qwopus3.6-35B-A3B-v1-MTP-GGUF\\Qwopus3.6-35B-A3B-v1-MTP-Q3_K_M.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-22T16:48:49-06:00",
+      "freetoken": {
+        "version": "0.2.2",
+        "commit": "c3ba5d3872a9"
+      },
+      "cpu_moe_gbs": 35.44,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 27.57,
+      "cpu_moe_overlap_gbs": 21.76,
+      "pcie_gather_overlap_gbs": 21.39,
+      "recommended": "offload",
+      "note": null
+    },
+    "gguf[down_type=12,gate_up_type=11]:2048x512:top8:t7": {
+      "format": "gguf",
+      "options": {
+        "down_type": 12,
+        "gate_up_type": 11
+      },
+      "hidden": 2048,
+      "inter": 512,
+      "top_k": 8,
+      "cpu_threads": 7,
+      "activation": "silu",
+      "sources": [
+        "E:\\ai-models\\ft-models\\Jackrong_Qwopus3.6-35B-A3B-v1-MTP-GGUF\\Qwopus3.6-35B-A3B-v1-MTP-Q3_K_M.gguf"
+      ],
+      "threshold": 2.0,
+      "measured_at": "2026-11-22T16:48:49-06:00",
+      "freetoken": {
+        "version": "0.2.2",
+        "commit": "c3ba5d3872a9"
+      },
+      "cpu_moe_gbs": 36.12,
+      "cpu_moe_isa": "haswell(ggml-cpu)",
+      "cpu_cores": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "isa_sweep": null,
+      "pcie_gather_gbs": 27.58,
+      "cpu_moe_overlap_gbs": 22.23,
+      "pcie_gather_overlap_gbs": 20.99,
+      "recommended": "offload",
+      "note": null
+    }
+  }
+}

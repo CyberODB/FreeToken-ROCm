@@ -4,7 +4,7 @@ rem Run with AI on, no model loaded, games closed. ~15 min. Results: speedprobe\
 rem Order is 38, 39, 39, 38 so drift cancels. The first 39 run recompiles kernels; judge it by the second.
 rem Output identity: compare the "text" field of t38-1 and t39-2 in results.jsonl.
 setlocal
-set "SP=E:\freetoken-021\scripts\ft-speedprobe.py"
+set "SP=E:\freetoken-024\scripts\ft-speedprobe.py"
 set "ARGS=--moe-strategy hybrid --memory-ratio 0.85"
 set "ENVS=FT_AB=1"
 set "FT_LAUNCHER=ft.cmd"
