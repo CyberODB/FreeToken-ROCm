@@ -7,12 +7,12 @@
 </div>
 
 > [!NOTE]
-> **This branch (`win-rocm-022`): Windows + AMD ROCm test build on [FreeToken](https://github.com/FlashML-org/FreeToken) v0.2.2.**
-> FreeToken is by FlashML-org (Apache 2.0), and v0.2.2 includes upstream's own ROCm support.
+> **This branch (`win-rocm-024`): Windows + AMD ROCm test build on [FreeToken](https://github.com/FlashML-org/FreeToken) v0.2.4.**
+> FreeToken is by FlashML-org (Apache 2.0), and v0.2.4 includes upstream's own ROCm support.
 > Maxritz's [FreeToken-ROCm](https://github.com/Maxritz/FreeToken-ROCm) first showed that FreeToken could run on Windows with AMD ROCm,
 > and this branch would not exist without it. The Windows/ROCm work here started from his fork
 > (with contributions from PialGhosh2233, Castoff995, Elliot, Aron van Ammers, Roman Baumer and Daniel Bittencourt);
-> parts of it are re-applied here on top of v0.2.2, with Windows daemon, launcher and RX 9070 fixes
+> parts of it are re-applied here on top of v0.2.4, with Windows daemon, launcher and RX 9070 fixes
 > by CyberODB, made with help from Claude. The older port with Maxritz's full history is on `main`; the v0.2.1 build is on `win-rocm-021`.
 
 ## Windows + ROCm milestones (this branch)
@@ -46,7 +46,7 @@ with HauhauCS Qwen3.6-35B-A3B IQ4_NL GGUF in hybrid MoE mode (experts in host RA
   runs on HIP when the memory-op probe fails.
 
 <p align="center">
-| <a href="https://www.flashml.ai/"><b>Download</b></a> | <a href="https://arxiv.org/abs/2608.16157"><b>Paper</b></a> | <a href="https://join.slack.com/t/flashml/shared_invite/zt-3zpdh5j10-9dwTXrgLiqpVxizhA9KVbA"><b>Developer Slack</b></a> | <a href="https://discord.gg/MsA277cJzZ"><b>Community Discord</b></a> | <a href="https://github.com/FlashML-org/FreeToken/issues/482"><b>Community WeChat</b></a> |
+| <a href="https://www.flashml.ai/"><b>Download</b></a> | <a href="https://arxiv.org/abs/2608.16157"><b>Paper</b></a> | <a href="https://join.slack.com/t/flashml/shared_invite/zt-45meohk3n-iFRJCpEP7G2IqQB6S8ESzQ"><b>Developer Slack</b></a> | <a href="https://discord.gg/MsA277cJzZ"><b>Community Discord</b></a> | <a href="https://github.com/FlashML-org/FreeToken/issues/482"><b>Community WeChat</b></a> |
 </p>
 
 
